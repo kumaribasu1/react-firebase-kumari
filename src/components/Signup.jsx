@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { FaGoogle, FaGithub, FaFacebookF,  FaMicrosoft } from "react-icons/fa";
+import { FaGoogle, FaGithub, FaFacebookF, FaMicrosoft } from "react-icons/fa";
 import { auth } from "../firebase/config.js";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import SocialLogin from "./SocialLogin.jsx"; 
-
 
 function Signup() {
   const [email, setEmail] = useState("");
@@ -20,10 +19,8 @@ function Signup() {
 
     createUserWithEmailAndPassword(auth, email, password)
       .then(() => {
-
         setEmail("");
         setPassword("");
-
         setLoading(false);
         navigate("/dashboard");
       })
@@ -60,7 +57,7 @@ function Signup() {
                 type="email"
                 placeholder="Enter your email"
                 required
-                autoComplete="new-email"   
+                autoComplete="new-email"
                 name="new-email"
               />
             </div>
@@ -79,7 +76,7 @@ function Signup() {
                 placeholder="Enter your password"
                 required
                 minLength={6}
-                autoComplete="new-password"    
+                autoComplete="new-password"
                 name="new-password"
               />
 
@@ -100,19 +97,12 @@ function Signup() {
             </button>
 
             <p className="text-center py-2 text-sm text-[#777]">
-              Already registered? <a href="#" className="text-blue-500">Login</a>
+              Already registered? <Link to="/" className="text-blue-500">Login</Link>
             </p>
 
-            {/* SOCIAL ICONS */}
-            {/* <div className="icons flex justify-center gap-4 mt-2 items-center">
-              <p className="text-sm text-[#777]">Sign With :</p>
-              <FaGoogle size={20} className="cursor-pointer text-[#777] hover:text-blue-500" />
-              <FaGithub size={20} className="cursor-pointer text-[#777] hover:text-blue-500" />
-              <FaFacebookF size={20} className="cursor-pointer text-[#777] hover:text-blue-500" />
-              <FaMicrosoft size={20} className="cursor-pointer text-[#777] hover:text-blue-500" />
-            </div> */}
-
           </form>
+
+          {/* Social Login */}
           <SocialLogin />
         </div>
       </div>

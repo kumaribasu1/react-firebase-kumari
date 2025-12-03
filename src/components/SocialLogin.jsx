@@ -12,54 +12,50 @@ import { useNavigate } from "react-router-dom";
 function SocialLogin() {
   const navigate = useNavigate();
 
-  // Google login 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
-
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        console.log("Google login successful:", result.user);
-        navigate("/dashboard");
-      })
-      .catch((err) => console.error("Google login error:", err.message));
+    try {
+      const result = await signInWithPopup(auth, provider);
+      console.log("Google login successful:", result.user);
+      navigate("/dashboard");
+    } catch (err) {
+      console.error("Google login error:", err.message);
+    }
   };
 
-  // GitHub login 
-  const handleGithubSignIn = () => {
+  const handleGithubSignIn = async () => {
     const provider = new GithubAuthProvider();
-    provider.setCustomParameters({ prompt: "login" }); 
-
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        console.log("GitHub login successful:", result.user);
-        navigate("/dashboard");
-      })
-      .catch((err) => console.error("GitHub login error:", err.message));
+    provider.setCustomParameters({ prompt: "login" });
+    try {
+      const result = await signInWithPopup(auth, provider);
+      console.log("GitHub login successful:", result.user);
+      navigate("/dashboard");
+    } catch (err) {
+      console.error("GitHub login error:", err.message);
+    }
   };
 
-  // Facebook login (popup)
-  const handleFacebookSignIn = () => {
+  const handleFacebookSignIn = async () => {
     const provider = new FacebookAuthProvider();
-
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        console.log("Facebook login successful:", result.user);
-        navigate("/dashboard");
-      })
-      .catch((err) => console.error("Facebook login error:", err.message));
+    try {
+      const result = await signInWithPopup(auth, provider);
+      console.log("Facebook login successful:", result.user);
+      navigate("/dashboard");
+    } catch (err) {
+      console.error("Facebook login error:", err.message);
+    }
   };
 
-  // Yahoo login (popup)
-  const handleYahooSignIn = () => {
+  const handleYahooSignIn = async () => {
     const provider = new OAuthProvider("yahoo.com");
-
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        console.log("Yahoo login successful:", result.user);
-        navigate("/dashboard");
-      })
-      .catch((err) => console.error("Yahoo login error:", err.message));
+    try {
+      const result = await signInWithPopup(auth, provider);
+      console.log("Yahoo login successful:", result.user);
+      navigate("/dashboard");
+    } catch (err) {
+      console.error("Yahoo login error:", err.message);
+    }
   };
 
   return (

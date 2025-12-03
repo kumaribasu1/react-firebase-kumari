@@ -13,7 +13,7 @@ const Dashboard = () => {
       else setUser(currentUser);
     });
     return () => unsubscribe();
-  }, []);
+  }, [navigate]);
 
   const handleLogout = () => {
     signOut(auth).then(() => navigate("/"));
@@ -23,7 +23,9 @@ const Dashboard = () => {
     <div className="flex flex-col justify-center items-center h-[100vh] bg-gray-100">
       {user ? (
         <>
-          <h1 className="text-3xl font-bold mb-4">Welcome, {user.email}!</h1>
+          <h1 className="text-3xl font-bold mb-4">
+            Welcome, {user.displayName || user.email}!
+          </h1>
           <p className="text-gray-600 mb-4">This is your dashboard.</p>
           <button
             onClick={handleLogout}
